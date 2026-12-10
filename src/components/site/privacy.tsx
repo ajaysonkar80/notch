@@ -3,16 +3,17 @@ import { Container } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/reveal";
 
 const claims = [
-  "Clipboard history, notes and the shelf are read and stored on your PC.",
-  "No account, no sync, no server holding your data.",
-  "No telemetry, no analytics SDK, no crash pings in the build.",
-  "A permission you did not grant is a feature you cannot use.",
+  "Clipboard history lives in memory only — it is never written to disk and is gone when the app closes.",
+  "Notes, shelf paths and settings are plain files in %AppData%\\NotchBar on your PC.",
+  "Weather is the only feature that goes online. Open-Meteo, no key and no account.",
+  "Settings → Privacy → Network off blocks every request the app can make.",
+  "No account, no sync service, no telemetry, no crash pings in the build.",
 ];
 
 const stats = [
-  { k: "0", v: "servers", s: "Nothing leaves the machine" },
-  { k: "100%", v: "on-device", s: "Every widget, every time" },
-  { k: "<1%", v: "idle CPU", s: "It polls only while you look" },
+  { k: "0", v: "accounts", s: "Nothing to sign up for" },
+  { k: "1", v: "online feature", s: "Weather — and it can be switched off" },
+  { k: "<1%", v: "idle CPU", s: "Nothing samples while it is closed" },
 ];
 
 export function Privacy() {
@@ -41,9 +42,9 @@ export function Privacy() {
               </h2>
 
               <p className="mt-5 max-w-md text-[14.5px] leading-relaxed text-muted">
-                Everything the island shows you is read on the device and kept
-                there. Your clipboard, your files, your schedule. There is no
-                cloud to opt out of, because there is no cloud.
+                The clipboard never touches the disk. Notes and shelf paths stay
+                in a folder in your user profile. The only thing that leaves the
+                machine is the weather request you can turn off.
               </p>
 
               <div className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-7">

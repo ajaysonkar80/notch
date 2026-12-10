@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container, Eyebrow } from "@/components/ui/primitives";
+import { site } from "@/config/site";
 
 export type LegalSection = {
   id?: string;
@@ -47,10 +48,10 @@ export function LegalPage({
         <p className="mt-14 border-t border-line pt-6 text-[12px] text-dim">
           Questions about this page? Write to{" "}
           <a
-            href="mailto:hello@notch.app"
+            href={`mailto:${site.email}`}
             className="text-white/70 underline underline-offset-4"
           >
-            hello@notch.app
+            {site.email}
           </a>
           .
         </p>

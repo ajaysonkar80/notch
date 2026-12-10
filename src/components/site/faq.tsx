@@ -12,7 +12,7 @@ export function Faq() {
               align="left"
               eyebrow="Before you install"
               title="The questions people ask first."
-              sub="Still unsure? Write to hello@notch.app and a human answers, usually the same day."
+              sub={`Still unsure? Write to ${site.email} and a human answers, usually the same day.`}
             />
           </div>
 

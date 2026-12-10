@@ -1,5 +1,5 @@
 /**
- * Local inline icon set — no icon library dependency.
+ * Local inline icon set - no icon library dependency.
  * Glyphs: Tabler Icons (MIT). Re-generate from the iconserve MCP once its
  * hosted-SVG storage is fixed; the export names below are the swap contract.
  */
@@ -416,6 +416,36 @@ export function CloudSun(props: IconProps) {
     props,
     <>
       <path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" />
+    </>,
+    false,
+  );
+}
+
+export function BatteryHalf(props: IconProps) {
+  return base(
+    props,
+    <>
+      <path d="M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2" />
+      <path d="M7 10l0 4" />
+      <path d="M10 10l0 4" />
+      <path d="M13 10l0 4" />
+    </>,
+    false,
+  );
+}
+
+export function Keyboard(props: IconProps) {
+  return base(
+    props,
+    <>
+      <path d="M2 6m0 2a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z" />
+      <path d="M6 10l0 .01" />
+      <path d="M10 10l0 .01" />
+      <path d="M14 10l0 .01" />
+      <path d="M18 10l0 .01" />
+      <path d="M6 14l0 .01" />
+      <path d="M18 14l0 .01" />
+      <path d="M10 14l4 .01" />
     </>,
     false,
   );

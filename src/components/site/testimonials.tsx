@@ -8,9 +8,9 @@ export function Testimonials() {
     <section id="reviews" className="border-t border-line py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="From the first 4,000"
+          eyebrow="From early testers"
           title="People noticed the details."
-          sub="Not a single window opened. That is the point."
+          sub="The small things get mentioned first — the swatch, the power-cut alert, the shelf."
         />
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

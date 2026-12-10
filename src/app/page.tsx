@@ -4,7 +4,7 @@ import { Hero } from "@/components/site/hero";
 import { Integrations } from "@/components/site/integrations";
 import { Widgets } from "@/components/site/widgets";
 import { Tour } from "@/components/site/tour";
-import { Themes } from "@/components/site/themes";
+import { Looks } from "@/components/site/looks";
 import { Segments } from "@/components/site/segments";
 import { Privacy } from "@/components/site/privacy";
 import { Testimonials } from "@/components/site/testimonials";
@@ -44,7 +44,7 @@ export default function HomePage() {
       <Integrations />
       <Widgets />
       <Tour />
-      <Themes />
+      <Looks />
       <Segments />
       <Privacy />
       <Testimonials />

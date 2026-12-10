@@ -2,11 +2,13 @@ import type { ReactElement, SVGProps } from "react";
 import {
   Activity,
   AlarmClock,
+  BatteryHalf,
   Bell,
   CalendarClock,
   ClipboardList,
   CloudSun,
   EyeOff,
+  Keyboard,
   Layers,
   MousePointer2,
   Music4,
@@ -21,6 +23,7 @@ type IconProps = SVGProps<SVGSVGElement> & { strokeWidth?: number | string };
 
 const map: Record<string, (props: IconProps) => ReactElement> = {
   music: Music4,
+  battery: BatteryHalf,
   calendar: CalendarClock,
   clipboard: ClipboardList,
   timer: Timer,
@@ -33,6 +36,7 @@ const map: Record<string, (props: IconProps) => ReactElement> = {
   alarm: AlarmClock,
   mouse: MousePointer2,
   scroll: ScrollText,
+  keyboard: Keyboard,
   pin: Pin,
   "eye-off": EyeOff,
 };

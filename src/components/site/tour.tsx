@@ -5,28 +5,28 @@ import { Icon } from "@/components/ui/icon";
 
 const resting = [
   {
-    label: "Focus",
+    kind: "music",
+    label: "Music",
+    main: "Midnight City",
+    sub: "Artwork + equaliser",
+  },
+  {
+    kind: "timer",
+    label: "Timer",
     main: "17:12",
-    sub: "Deep work · session 2",
-    accent: "conic-gradient(#8ef3d3 0deg 250deg, rgba(255,255,255,0.08) 250deg)",
+    sub: "Focus · running",
   },
   {
-    label: "Meetings",
-    main: "in 4 min",
-    sub: "Design weekly · Teams",
-    accent: null,
+    kind: "charging",
+    label: "Charging",
+    main: "86%",
+    sub: "Charging · 2h 14m left",
   },
   {
-    label: "System",
-    main: "34 / 62",
-    sub: "CPU 34% · RAM 62%",
-    accent: null,
-  },
-  {
-    label: "Message",
-    main: "Ship the release ✦",
-    sub: "Your text, scrolling",
-    accent: null,
+    kind: "level",
+    label: "Volume",
+    main: "72",
+    sub: "Trackpad or media key",
   },
 ] as const;
 
@@ -45,20 +45,20 @@ export function Tour() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
               align="left"
-              eyebrow="No windows, no shortcuts"
+              eyebrow="No windows, no shortcuts to learn"
               title={
                 <>
                   It answers to the trackpad you{" "}
                   <em className="font-display italic">already know</em>.
                 </>
               }
-              sub="The island is a gesture, not an app you have to manage. Hover it, scroll it, click it once. It behaves the way you would expect the top of your screen to behave."
+              sub="The island is a gesture, not an app you have to manage. Hover it, scroll it, click it once, or forget it and press Ctrl+Alt+N. It behaves the way the top of your screen should have behaved all along."
             />
             <div className="mt-8 hidden gap-6 border-t border-line pt-6 sm:flex">
               {[
                 ["1", "Hover", "peek at it"],
-                ["2", "Scroll", "flip widgets"],
-                ["3", "Click", "pin it open"],
+                ["2", "Scroll", "flip cards"],
+                ["3", "Ctrl+Alt+N", "from any app"],
               ].map(([n, title, body]) => (
                 <div key={n}>
                   <p className="font-mono text-[10px] text-accent">{n}</p>
@@ -98,25 +98,57 @@ export function Tour() {
               <Reveal key={r.label} delay={i * 60}>
                 <div className="relative flex h-[132px] flex-col items-center justify-start overflow-hidden rounded-xl border border-line bg-[linear-gradient(180deg,#10141c,#07080b)] pt-5">
                   <div className="absolute inset-0 dot-grid opacity-30" />
-                  <div className="relative w-[74%] rounded-b-[14px] bg-black px-3 pb-2.5 pt-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
+                  <div className="relative w-[78%] rounded-b-[14px] bg-black px-3 pb-2.5 pt-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
                     <div className="flex items-center gap-2">
-                      {r.accent ? (
-                        <span
-                          className="grid size-5 shrink-0 place-items-center rounded-full"
-                          style={{ background: r.accent }}
-                        >
-                          <span className="grid size-3.5 place-items-center rounded-full bg-black text-[5px] text-white/60">
-                            2
+                      {r.kind === "music" ? (
+                        <>
+                          <span className="size-4 shrink-0 rounded-[3px] bg-[linear-gradient(140deg,#f472b6,#8b5cf6_60%,#22d3ee)]" />
+                          <span className="flex items-end gap-[1.5px]">
+                            {[0.5, 1, 0.7, 0.85].map((h, k) => (
+                              <span
+                                key={k}
+                                className="w-[1.5px] origin-bottom rounded-full bg-white/60"
+                                style={{
+                                  height: `${h * 8}px`,
+                                  animation: `eq 1.${3 + k}s ease-in-out ${k * 0.1}s infinite`,
+                                }}
+                              />
+                            ))}
                           </span>
+                        </>
+                      ) : null}
+
+                      {r.kind === "timer" ? (
+                        <span
+                          className="grid size-4 shrink-0 place-items-center rounded-full"
+                          style={{
+                            background:
+                              "conic-gradient(#ff9f0a 0deg 240deg, rgba(255,255,255,0.10) 240deg)",
+                          }}
+                        >
+                          <span className="size-[9px] rounded-full bg-black" />
                         </span>
-                      ) : (
-                        <span className="size-1.5 rounded-full bg-accent/80" />
-                      )}
-                      <span className="truncate text-[10.5px] font-medium text-white/85">
+                      ) : null}
+
+                      {r.kind === "charging" ? (
+                        <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#30d158]/15 text-[#30d158]">
+                          <svg viewBox="0 0 12 12" className="size-2.5 fill-current">
+                            <path d="M6.8 0.6 2.6 6.6h2.5L4.9 11.4 9.4 5.2H6.7z" />
+                          </svg>
+                        </span>
+                      ) : null}
+
+                      {r.kind === "level" ? (
+                        <span className="h-[3px] w-10 shrink-0 overflow-hidden rounded-full bg-white/15">
+                          <span className="block h-full w-[72%] rounded-full bg-white/90" />
+                        </span>
+                      ) : null}
+
+                      <span className="truncate text-[10.5px] font-medium tabular-nums text-white/85">
                         {r.main}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-[8.5px] text-white/35">
+                    <p className="mt-1 truncate text-[8.5px] text-white/40">
                       {r.sub}
                     </p>
                   </div>

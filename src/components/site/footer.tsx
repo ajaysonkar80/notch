@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/site/nav";
 
 const columns = [
   { title: "Product", links: site.footer.product },
-  { title: "Company", links: site.footer.company },
+  { title: "Get started", links: site.footer.company },
   { title: "Legal", links: site.footer.legal },
 ];
 
@@ -16,15 +16,14 @@ export function Footer() {
           <div>
             <Wordmark />
             <p className="mt-4 max-w-[260px] text-[12.5px] leading-relaxed text-dim">
-              {site.tagline} A useful island for the strip of screen nothing else
-              uses.
+              A living island for the strip of screen nothing else uses.
             </p>
             <div className="mt-5 flex items-center gap-2">
               <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-dim">
                 Windows 10 &amp; 11
               </span>
               <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-dim">
-                v0.1 beta
+                {site.version}
               </span>
             </div>
           </div>
