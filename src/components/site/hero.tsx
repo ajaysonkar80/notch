@@ -24,7 +24,7 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
             </span>
-            Early access · {site.releaseLabel}
+            Windows 10 &amp; 11 · free alpha
           </Eyebrow>
 
           <h1 className="max-w-[980px] text-balance text-[clamp(2.5rem,5.6vw,4.4rem)] font-medium leading-[0.99] tracking-[-0.045em]">
@@ -38,7 +38,7 @@ export function Hero() {
           <p className="mt-6 max-w-[560px] text-pretty text-[15.5px] leading-[1.65] text-muted sm:text-[17px]">
             {site.name} turns the empty strip above your windows into a living
             island — now playing, clipboard, battery, timers, vitals, files,
-            notes and weather. Native, offline-first, and never in the way.
+            notes, weather and calendar. Native, offline-first, no account.
           </p>
 
           <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
@@ -47,13 +47,13 @@ export function Hero() {
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Button>
             <Button
-              href="#tour"
+              href="/#widgets"
               variant="secondary"
               size="lg"
               className="w-full sm:w-auto"
             >
               <Play className="size-3.5 fill-current" />
-              See how it behaves
+              See the cards
             </Button>
           </div>
 

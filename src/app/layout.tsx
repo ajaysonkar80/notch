@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { site } from "@/config/site";
-import { Nav, TrialBar } from "@/components/site/nav";
+import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { MobileCta } from "@/components/site/mobile-cta";
 import "./globals.css";
@@ -74,7 +74,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <TrialBar />
         <Nav />
         <main id="main">{children}</main>
         <Footer />

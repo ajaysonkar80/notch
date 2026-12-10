@@ -16,17 +16,17 @@ const steps = [
   {
     n: "01",
     t: "Download the installer (~50 MB)",
-    b: "One EXE from MEGA. Windows may show a SmartScreen \u201CWindows protected your PC\u201D prompt — choose More info then Run anyway. The installer is unsigned.",
+    b: "One EXE from MEGA. If SmartScreen appears, choose More info then Run anyway.",
   },
   {
     n: "02",
     t: "Run setup, launch from the tray",
-    b: "Installs per-user — no admin, no .NET runtime needed. NotchBar starts in the tray and docks to the top edge of your screen.",
+    b: "Installs per-user — no admin, no .NET runtime needed.",
   },
   {
     n: "03",
     t: "Turn on the cards you want",
-    b: "Media, clipboard, battery, timers, vitals, shelf, notes, weather and calendar. Weather asks for a city; everything else works straight away.",
+    b: "Media, clipboard, battery, timers, vitals, shelf, notes, weather and calendar.",
   },
 ];
 
@@ -61,8 +61,7 @@ export default function DownloadPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-[15px] leading-relaxed text-muted">
             NotchBar is a free alpha test release: a native WPF app that docks
-            to the top of your screen. No account, no trial, no billing. If
-            something breaks, you tell us and we fix it.
+            to the top of your screen. No account, no trial, no billing.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -82,14 +81,6 @@ export default function DownloadPage() {
           <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
             Free alpha · Windows 10 &amp; 11 · no account needed
           </p>
-
-          <div className="mx-auto mt-5 max-w-[560px] rounded-xl border border-line bg-white/[0.02] p-4 text-left">
-            <p className="text-[12.5px] leading-relaxed text-white/75">
-              <span className="font-medium text-white">Alpha test release</span>{" "}
-              — expect rough edges. Your clipboard history stays in memory and is
-              never uploaded; weather is the only network call.
-            </p>
-          </div>
         </div>
 
         <div className="mx-auto mt-14 max-w-[880px]">
@@ -116,12 +107,6 @@ export default function DownloadPage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-7 max-w-[46ch] border-t border-line pt-4 text-[12.5px] leading-relaxed text-dim">
-              If Windows shows a SmartScreen prompt on first launch, choose{" "}
-              <span className="text-white/70">More info</span> then{" "}
-              <span className="text-white/70">Run anyway</span>. You only see
-              it once.
-            </p>
           </div>
 
           <div
@@ -140,15 +125,7 @@ export default function DownloadPage() {
               ))}
             </ul>
 
-            <div className="mt-6 rounded-xl border border-line bg-white/[0.02] p-4">
-              <p className="text-[12.5px] text-white/80">
-                <span className="text-white">Alpha test release.</span> No
-                billing, no trial clock, no account. When the full release
-                arrives with pricing, alpha users hear first.
-              </p>
-            </div>
-
-            <ul className="mt-5 space-y-2">
+            <ul className="mt-6 space-y-2">
               {[
                 "All nine cards",
                 "Pill alerts",

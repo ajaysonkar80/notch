@@ -43,7 +43,6 @@ export const site = {
 
   nav: [
     { label: "Features", href: "/#widgets" },
-    { label: "Tour", href: "/#tour" },
     { label: "Looks", href: "/#looks" },
     { label: "Pricing", href: "/#pricing" },
     { label: "FAQ", href: "/#faq" },
@@ -51,7 +50,7 @@ export const site = {
 
   proof: {
     headline: "Nine cards on one strip of screen",
-    sub: "Plus the pill alerts — native C#, no account, no Electron",
+    sub: "Plus the pill alerts — no account, no telemetry",
   },
 
   /** Everything the media card can show. It reads Windows' media session,
@@ -79,7 +78,7 @@ export const site = {
       icon: "music",
       title: "Now playing",
       blurb:
-        "Artwork, title, seek bar and volume for whatever Windows is playing. Prev/next when the app has them, ±10 s when it does not. The pill keeps a small equaliser going.",
+        "Artwork, title, seek bar and volume for whatever Windows is playing.",
       meta: "Spotify · YouTube · VLC · browser tabs",
     },
     {
@@ -87,7 +86,7 @@ export const site = {
       icon: "battery",
       title: "Battery & power",
       blurb:
-        "Percentage, charging state and time left — plus your earbuds' battery. Pull the charger and the island opens itself: power cut, about 3 h 12 m left.",
+        "Battery level, charging state and time left, plus your earbuds' battery. Pull the charger and the island opens itself with the time remaining.",
       meta: "Power-cut alert",
     },
     {
@@ -95,39 +94,39 @@ export const site = {
       icon: "clipboard",
       title: "Smart clipboard",
       blurb:
-        "Your last 100 copies — text, links, colours, code, images and files — kept in memory and gone when the app closes. Pinned items survive restarts, encrypted on disk.",
-      meta: "Ctrl+Alt+V opens search",
+        "Your last 100 copies — text, links, colours, code, images and files. Pinned items survive restarts.",
+      meta: "Ctrl+Alt+V",
     },
     {
       id: "focus",
       icon: "timer",
       title: "Pomodoro, countdown, stopwatch",
       blurb:
-        "A 25/5 ring you can change, a plain countdown or a stopwatch. The running timer shrinks into the pill, and a soft two-note chime ends the session.",
-      meta: "Ring lives in the pill",
+        "Pomodoro, countdown or stopwatch. A running timer shows in the pill, and a soft chime ends the session.",
+      meta: "Pomodoro 25/5",
     },
     {
       id: "stats",
       icon: "activity",
       title: "System vitals",
       blurb:
-        "CPU with a live sparkline, memory used, network up/down and free disk — and GPU on machines that expose it. Sampled only while the card is open.",
-      meta: "Idle when closed",
+        "CPU, memory, network up/down and free disk at a glance.",
+      meta: "Polled only while open",
     },
     {
       id: "shelf",
       icon: "layers",
       title: "File shelf",
       blurb:
-        "Drag up to 20 files or folders onto the island and keep them there. Drop them back into any app, open them, or jump to the folder.",
-      meta: "Drag in · drag out · max 20",
+        "Keep up to 20 files or folders on the island and drop them back into any app.",
+      meta: "Drag in · drag out",
     },
     {
       id: "notes",
       icon: "note",
       title: "Quick notes",
       blurb:
-        "One plain-text note that saves itself 600 ms after you stop typing. Open it in your editor with one button; it survives restarts, unlike the clipboard.",
+        "One plain-text note that saves itself as you type and survives restarts.",
       meta: "Autosaves to a .txt",
     },
     {
@@ -135,52 +134,29 @@ export const site = {
       icon: "weather",
       title: "Weather",
       blurb:
-        "Now and the next six hours for a city you pick. Cached in a file, so when the internet drops the forecast is still there — or switch the network off entirely.",
-      meta: "Open-Meteo · works offline",
+        "Now and the next six hours for a city you pick. Works offline.",
+      meta: "Open-Meteo",
     },
     {
       id: "calendar",
       icon: "calendar",
       title: "Calendar",
       blurb:
-        "Your month and today's timeline, with dots for events. Feeds are private ICS subscriptions; within an hour of an event the pill widens to tell you what is next.",
-      meta: "ICS feeds · pill alert",
+        "Your month and today's timeline with event dots. Within an hour of an event, the pill tells you what's next.",
+      meta: "ICS feeds",
     },
     {
       id: "popup",
       icon: "bell",
       title: "Pill alerts",
       blurb:
-        "Volume and brightness show as a level bar. Caps Lock and Num Lock say on or off. Earbuds announce themselves with their battery. No keyboard hooks, no polling.",
+        "Volume and brightness show as a level bar. Caps Lock and Num Lock say on or off. Earbuds announce their battery.",
       meta: "No keyboard hooks",
     },
   ],
 
   /** Small print under the primary CTA. */
   assurances: ["Windows 10 & 11", "Alpha test release", "Works offline"],
-
-  behaviours: [
-    {
-      title: "Hover or click",
-      body: "Rest the pointer on the pill for 150 ms and it opens. Prefer a click? That is one switch in Settings, with a delay you can set.",
-      icon: "mouse",
-    },
-    {
-      title: "Scroll to flip",
-      body: "Scroll sideways on the open island to move between cards. The wheel only switches once the card itself has nothing left to scroll.",
-      icon: "scroll",
-    },
-    {
-      title: "Ctrl+Alt+N, anywhere",
-      body: "Open or close the island from any app. Arrow keys change cards, Esc closes it, and typing hands the keyboard straight back.",
-      icon: "keyboard",
-    },
-    {
-      title: "Gone in fullscreen",
-      body: "Games, films, slideshows and presentations get the whole screen. The island hides itself and comes back when the app does not.",
-      icon: "eye-off",
-    },
-  ],
 
   /** The three expanded styles that actually ship in Settings → Appearance. */
   looks: [
@@ -319,7 +295,6 @@ export const site = {
   footer: {
     product: [
       { label: "Features", href: "/#widgets" },
-      { label: "Tour", href: "/#tour" },
       { label: "Looks", href: "/#looks" },
       { label: "Pricing", href: "/#pricing" },
       { label: "Download", href: "/download" },

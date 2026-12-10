@@ -293,7 +293,7 @@ export function NotchDemo({ className }: { className?: string }) {
           ))}
         </div>
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-          Live mockup · not a screenshot · {site.releaseLabel}
+          {site.releaseLabel}
         </p>
       </div>
     </div>

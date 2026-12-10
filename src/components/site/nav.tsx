@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "@/components/ui/icons";
+import { Menu, X } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -17,41 +17,6 @@ export function Wordmark({ className }: { className?: string }) {
         {site.name}
       </span>
     </span>
-  );
-}
-
-export function TrialBar() {
-  const [hidden, setHidden] = useState(false);
-  if (hidden) return null;
-
-  return (
-    <div className="relative z-[60] border-b border-white/[0.06] bg-[#070809]">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-center gap-3 px-12 py-2 text-center">
-        <span className="hidden rounded-full bg-accent px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-accent-ink sm:inline">
-          New
-        </span>
-        <p className="text-[12px] text-white/70">
-          <span className="text-white">Free alpha for Windows.</span> No
-          account, no trial, no billing.{" "}
-          <span className="hidden sm:inline">Install in under a minute.</span>
-        </p>
-        <Link
-          href="/download"
-          className="group hidden items-center gap-1 text-[12px] font-medium text-white underline decoration-white/25 underline-offset-4 hover:decoration-white sm:inline-flex"
-        >
-          Download
-          <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-        </Link>
-      </div>
-      <button
-        type="button"
-        aria-label="Dismiss announcement"
-        onClick={() => setHidden(true)}
-        className="absolute right-3 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-white/35 hover:bg-white/10 hover:text-white"
-      >
-        <X className="size-3.5" />
-      </button>
-    </div>
   );
 }
 

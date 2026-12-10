@@ -3,7 +3,6 @@ import { site } from "@/config/site";
 import { Hero } from "@/components/site/hero";
 import { Integrations } from "@/components/site/integrations";
 import { Widgets } from "@/components/site/widgets";
-import { Tour } from "@/components/site/tour";
 import { Looks } from "@/components/site/looks";
 import { Segments } from "@/components/site/segments";
 import { Privacy } from "@/components/site/privacy";
@@ -43,7 +42,6 @@ export default function HomePage() {
       <Hero />
       <Integrations />
       <Widgets />
-      <Tour />
       <Looks />
       <Segments />
       <Privacy />
