@@ -1,43 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Download, ShieldCheck } from "@/components/ui/icons";
+import { ArrowRight, Check, Download } from "@/components/ui/icons";
 import { site } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { NotchDemo } from "@/components/notch/notch-demo";
 
 export const metadata: Metadata = {
-  title: "Start your 7-day free trial",
-  description:
-    "Download Notch for Windows 10 and 11. Seven days free, then ₹999/month. Cancel in one click.",
+  title: "Download NotchBar for Windows — free alpha",
+  description: `Download ${site.name} for Windows 10 and 11. Free alpha test release — a native WPF app, no account, no telemetry.`,
   alternates: { canonical: "/download" },
 };
 
 const steps = [
   {
     n: "01",
-    t: "Download and run the installer",
-    b: "A native Windows app. It starts with Windows, sits in the tray and never asks for an account.",
+    t: "Download the installer (~50 MB)",
+    b: "One EXE from MEGA. Windows may show a SmartScreen \u201CWindows protected your PC\u201D prompt — choose More info then Run anyway. The installer is unsigned.",
   },
   {
     n: "02",
-    t: "Pick your widgets",
-    b: "Turn on what you use, switch off what you do not. The island only holds what you open.",
+    t: "Run setup, launch from the tray",
+    b: "Installs per-user — no admin, no .NET runtime needed. NotchBar starts in the tray and docks to the top edge of your screen.",
   },
   {
     n: "03",
-    t: "Use it free for seven days",
-    b: "Everything unlocked. On day eight the subscription starts, unless you cancel first.",
+    t: "Turn on the cards you want",
+    b: "Media, clipboard, battery, timers, vitals, shelf, notes, weather and calendar. Weather asks for a city; everything else works straight away.",
   },
 ];
 
 const specs = [
-  ["OS", "Windows 10 or 11, 64-bit"],
+  ["OS", "Windows 10 (2004+) or 11, 64-bit"],
+  ["Runtime", "Self-contained — no .NET install needed"],
   ["Display", "Any — the island docks to the top edge"],
-  ["Footprint", "Under 60 MB, under 1% idle CPU"],
-  ["Account", "None required for the app"],
-  ["Billing", "Cashfree · UPI, cards, netbanking"],
-  ["Seats", "Two PCs per subscription"],
+  ["Footprint", "About 50 MB installer · under 1% idle CPU"],
+  ["Account", "None — the alpha is free and account-free"],
 ];
 
 export default function DownloadPage() {
@@ -55,36 +53,43 @@ export default function DownloadPage() {
         <div className="mx-auto max-w-[720px] text-center">
           <Eyebrow>
             <span className="size-1.5 rounded-full bg-accent" />
-            Windows 10 &amp; 11 · beta
+            Windows 10 &amp; 11 · free alpha
           </Eyebrow>
           <h1 className="mt-6 text-balance text-[clamp(2.2rem,5.4vw,3.8rem)] font-medium leading-[1.02] tracking-[-0.04em]">
-            Start your week with{" "}
-            <em className="font-display italic">the island</em>.
+            Put a living island on your{" "}
+            <em className="font-display italic">Windows screen</em>.
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-pretty text-[15px] leading-relaxed text-muted">
-            The Windows build is in private beta. Join the list and we send the
-            installer plus your trial details as soon as the next build is
-            signed.
+            NotchBar is a free alpha test release: a native WPF app that docks
+            to the top of your screen. No account, no trial, no billing. If
+            something breaks, you tell us and we fix it.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button
-              href="mailto:hello@notch.app?subject=Notch%20beta%20access"
-              size="lg"
-            >
+            <Button href={site.downloadUrl} external size="lg">
               <Download className="size-4" />
-              Join the beta list
+              Download installer
+              <span className="text-[11px] font-normal text-ink/60">
+                ~50 MB
+              </span>
             </Button>
-            <Button href="/#pricing" variant="secondary" size="lg">
-              See pricing
+            <Button href="/#widgets" variant="secondary" size="lg">
+              See what it can do
               <ArrowRight className="size-4" />
             </Button>
           </div>
 
           <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-dim">
-            <ShieldCheck className="size-3.5" />
-            No charge for 7 days · cancel in one click
+            Free alpha · Windows 10 &amp; 11 · no account needed
           </p>
+
+          <div className="mx-auto mt-5 max-w-[560px] rounded-xl border border-line bg-white/[0.02] p-4 text-left">
+            <p className="text-[12.5px] leading-relaxed text-white/75">
+              <span className="font-medium text-white">Alpha test release</span>{" "}
+              — expect rough edges. Your clipboard history stays in memory and is
+              never uploaded; weather is the only network call.
+            </p>
+          </div>
         </div>
 
         <div className="mx-auto mt-14 max-w-[880px]">
@@ -111,9 +116,18 @@ export default function DownloadPage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-7 max-w-[46ch] border-t border-line pt-4 text-[12.5px] leading-relaxed text-dim">
+              If Windows shows a SmartScreen prompt on first launch, choose{" "}
+              <span className="text-white/70">More info</span> then{" "}
+              <span className="text-white/70">Run anyway</span>. You only see
+              it once.
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-panel/70 p-6">
+          <div
+            id="specs"
+            className="scroll-mt-28 rounded-2xl border border-line bg-panel/70 p-6"
+          >
             <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-dim">
               What you are installing
             </p>
@@ -128,20 +142,18 @@ export default function DownloadPage() {
 
             <div className="mt-6 rounded-xl border border-line bg-white/[0.02] p-4">
               <p className="text-[12.5px] text-white/80">
-                <span className="text-white">
-                  {site.price.symbol}
-                  {site.price.amount}/{site.price.period}
-                </span>{" "}
-                starts on day eight.
-              </p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-dim">
-                Cancel from Settings, Account. No email, no phone call, no
-                retention flow.
+                <span className="text-white">Alpha test release.</span> No
+                billing, no trial clock, no account. When the full release
+                arrives with pricing, alpha users hear first.
               </p>
             </div>
 
             <ul className="mt-5 space-y-2">
-              {["All nine widgets", "Three themes", "Every update"].map((f) => (
+              {[
+                "All nine cards",
+                "Pill alerts",
+                "Every update while alpha lasts",
+              ].map((f) => (
                 <li key={f} className="flex items-center gap-2 text-[12px] text-muted">
                   <Check className="size-3 text-accent" />
                   {f}
@@ -160,8 +172,7 @@ export default function DownloadPage() {
           <Link href="/privacy" className="text-white/70 underline underline-offset-4">
             privacy policy
           </Link>
-          . Payments are processed by Cashfree; card details never touch our
-          servers.
+          .
         </p>
       </Container>
     </div>
