@@ -230,7 +230,9 @@ body {
   .animate-float,
   .animate-blink,
   .animate-spin-slow,
-  .animate-sweep {
+  .animate-sweep,
+  .animate-seek,
+  .animate-pop-in {
     animation: none !important;
   }
   .reveal-hidden {

@@ -1,28 +1,104 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
+  Activity,
   BatteryFull,
+  BatteryHalf,
+  CalendarClock,
+  ClipboardList,
+  CloudSun,
   Folder,
+  Layers,
   Monitor,
+  Music4,
   Search,
-  Wifi,
+  SquarePen,
+  Timer,
   Volume2,
+  Wifi,
 } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
+import { site } from "@/config/site";
 import { NotchWidget, widgetMeta, type WidgetId } from "./widgets";
 
-const tabs: WidgetId[] = ["music", "meetings", "clipboard", "focus", "stats"];
+const tabs: WidgetId[] = [
+  "music",
+  "battery",
+  "clipboard",
+  "focus",
+  "stats",
+  "shelf",
+  "notes",
+  "weather",
+  "calendar",
+];
+
+const tabIcons: Record<WidgetId, (props: { className?: string }) => ReactNode> = {
+  music: (p) => <Music4 {...p} />,
+  battery: (p) => <BatteryHalf {...p} />,
+  clipboard: (p) => <ClipboardList {...p} />,
+  focus: (p) => <Timer {...p} />,
+  stats: (p) => <Activity {...p} />,
+  shelf: (p) => <Layers {...p} />,
+  notes: (p) => <SquarePen {...p} />,
+  weather: (p) => <CloudSun {...p} />,
+  calendar: (p) => <CalendarClock {...p} />,
+};
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+const SHOWREEL_MS = 4500;
 
 export function NotchDemo({ className }: { className?: string }) {
   const [widget, setWidget] = useState<WidgetId>("music");
   const [hover, setHover] = useState(false);
   const [pinned, setPinned] = useState(true);
+  const [auto, setAuto] = useState(() => !prefersReducedMotion());
+  const reduced = useRef(prefersReducedMotion());
+
+  // keep autoplay in sync with reduced-motion preference changes
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => {
+      reduced.current = mq.matches;
+      setAuto(!mq.matches);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // autoplay showcase: cycle cards; pause while hidden, hovered or interacted
+  useEffect(() => {
+    if (!auto) return;
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      setWidget((w) => tabs[(tabs.indexOf(w) + 1) % tabs.length]);
+      setPinned(true);
+    }, SHOWREEL_MS);
+    return () => window.clearInterval(id);
+  }, [auto]);
 
   const expanded = hover || pinned;
 
+  const pauseAuto = () => setAuto(false);
+  const resumeAuto = () => {
+    if (!reduced.current) setAuto(true);
+  };
+
   return (
-    <div className={cn("w-full", className)}>
+    <div
+      className={cn("w-full", className)}
+      onMouseEnter={pauseAuto}
+      onMouseLeave={resumeAuto}
+      onPointerDown={pauseAuto}
+    >
       <div className="relative rounded-[26px] border border-line-strong bg-[#0a0c10] p-1.5 shadow-[0_50px_140px_-40px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.04)]">
         {/* desktop */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#07080b] sm:aspect-[16/9]">
@@ -124,7 +200,18 @@ export function NotchDemo({ className }: { className?: string }) {
                 </div>
 
                 <span className="flex items-center gap-1.5 text-white/55">
-                  <Wifi className="size-2.5" strokeWidth={2} />
+                  {widget === "battery" ? (
+                    <svg viewBox="0 0 12 12" className="size-2.5 fill-[#30d158]">
+                      <path d="M6.8 0.6 2.6 6.6h2.5L4.9 11.4 9.4 5.2H6.7z" />
+                    </svg>
+                  ) : null}
+                  {widget === "calendar" ? (
+                    <span className="grid grid-cols-3 gap-[1.5px]">
+                      {Array.from({ length: 6 }).map((_, i) => (
+                        <span key={i} className="size-[2.5px] rounded-[0.5px] bg-white/70" />
+                      ))}
+                    </span>
+                  ) : null}
                   <BatteryFull className="size-3" strokeWidth={1.8} />
                 </span>
               </div>
@@ -148,7 +235,7 @@ export function NotchDemo({ className }: { className?: string }) {
             </div>
 
             {/* hint */}
-            <p className="pointer-events-none absolute left-1/2 top-[calc(100%+8px)] -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.2em] text-white/45">
+            <p className="pointer-events-none absolute left-1/2 top-[calc(100%+8px)] hidden -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.2em] text-white/45 min-[380px]:block">
               {pinned ? "click to close" : "hover to open"}
             </p>
           </div>
@@ -181,7 +268,7 @@ export function NotchDemo({ className }: { className?: string }) {
         <div
           className="flex flex-wrap gap-1 rounded-full border border-line bg-white/[0.02] p-1"
           role="tablist"
-          aria-label="Choose a widget"
+          aria-label="Choose a card"
         >
           {tabs.map((t) => (
             <button
@@ -193,18 +280,19 @@ export function NotchDemo({ className }: { className?: string }) {
                 setPinned(true);
               }}
               className={cn(
-                "shrink-0 rounded-full px-3 py-1.5 text-[12px] transition-colors",
+                "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] transition-colors",
                 widget === t
                   ? "bg-white text-black"
                   : "text-muted hover:text-fg",
               )}
             >
+              {tabIcons[t]({ className: "size-3.5" })}
               {widgetMeta[t].label}
             </button>
           ))}
         </div>
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-          Live mockup · not a screenshot
+          Live mockup · not a screenshot · {site.releaseLabel}
         </p>
       </div>
     </div>
