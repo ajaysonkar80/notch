@@ -27,6 +27,19 @@ const hair = "border-white/[0.07]";
 
 const easeOut = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+/** True only while the tab is visible; used to pause per-widget timers. */
+function useDocumentVisible() {
+  const [visible, setVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden,
+  );
+  useEffect(() => {
+    const onChange = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+  return visible;
+}
+
 /* ── music ─────────────────────────────────────────────────── */
 
 export function MusicWidget() {
@@ -254,8 +267,10 @@ function fmt(remaining: number) {
 export function FocusWidget() {
   const [remaining, setRemaining] = useState(FOCUS_TOTAL);
   const [done, setDone] = useState(false);
+  const visible = useDocumentVisible();
 
   useEffect(() => {
+    if (!visible) return;
     const id = window.setInterval(() => {
       setRemaining((r) => {
         if (r <= 1) {
@@ -267,7 +282,7 @@ export function FocusWidget() {
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [visible]);
 
   const elapsed = FOCUS_TOTAL - remaining;
   const angle = Math.round((elapsed / FOCUS_TOTAL) * 360);
@@ -369,13 +384,15 @@ const SEED_BARS = [30, 42, 35, 55, 48, 62, 40, 34, 52, 44, 60, 38, 28, 45, 56, 4
 
 export function StatsWidget() {
   const [bars, setBars] = useState(SEED_BARS);
+  const visible = useDocumentVisible();
 
   useEffect(() => {
+    if (!visible) return;
     const id = window.setInterval(() => {
       setBars((b) => [...b.slice(1), 20 + Math.floor(Math.random() * 50)]);
     }, 1200);
     return () => window.clearInterval(id);
-  }, []);
+  }, [visible]);
 
   const cpu = bars[bars.length - 1];
 

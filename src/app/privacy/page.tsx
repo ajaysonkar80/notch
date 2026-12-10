@@ -34,10 +34,10 @@ export default function PrivacyPage() {
                 Privacy → Network off blocks every request.
               </li>
               <li>
-                We collect an email address only when you buy a subscription or
-                ask to join the beta.
+                We do not collect an email address today. If a beta list or a
+                paid plan ever launches, that page will say exactly what we
+                collect before you share anything.
               </li>
-              <li>Payments are processed by Cashfree. We never see your card.</li>
             </ul>
           ),
         },

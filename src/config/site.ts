@@ -271,7 +271,7 @@ export const site = {
     },
     {
       quote:
-        "Eight cards, no new windows, no account, no telemetry in the build. It respects the machine it runs on.",
+        "Nine cards, no new windows, no account, no telemetry in the build. It respects the machine it runs on.",
       name: "Tomas B.",
       role: "Systems engineer",
     },

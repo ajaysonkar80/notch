@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/site/legal";
 export const metadata: Metadata = {
   title: "Terms",
   description:
-    "The terms of use for NotchBar for Windows, including the 7-day trial, ₹999 monthly subscription and refund policy.",
+    "The terms of use for the NotchBar free alpha for Windows — no account, no trial, no billing.",
   alternates: { canonical: "/terms" },
 };
 
@@ -13,17 +13,17 @@ export default function TermsPage() {
     <LegalPage
       title="Terms of use"
       updated="9 December 2026"
-      intro="These terms cover the NotchBar desktop app for Windows, this website, and the subscription that unlocks the app after your trial. By installing or subscribing you agree to them. If you do not, do not install the app."
+      intro="These terms cover the NotchBar desktop app for Windows and this website. NotchBar is currently a free alpha test release: no account, no trial and no payment are needed. By installing it you agree to these terms. If you do not, do not install the app."
       sections={[
         {
           heading: "The licence you get",
           body: (
             <>
               <p>
-                A paid subscription gives you a personal, non-exclusive,
-                non-transferable licence to use NotchBar on up to two Windows PCs
-                that you own or control. You may not resell, sublicense, rent or
-                redistribute the app or your licence key.
+                The alpha gives you a personal, non-exclusive,
+                non-transferable licence to use NotchBar on Windows PCs that you
+                own or control. You may not resell, sublicense, rent or
+                redistribute the app.
               </p>
               <p>
                 You may not reverse engineer the app except where that

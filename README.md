@@ -102,7 +102,7 @@ place that needs to change.
   paywall are planned only; see
   `docs/superpowers/specs/2026-12-10-auth-licensing-roadmap.md`. The release is a
   free, account-free alpha.
-- **Version** — `site.version` is "v1.1 beta"; update it with each release.
+- **Version** - `site.version` is "v1.1" and `site.releaseLabel` is "Alpha test release"; update both with each release.
 
 ## Cashfree (not wired yet)
 
