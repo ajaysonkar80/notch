@@ -24,7 +24,7 @@ export function Hero() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
             </span>
-            Early access · Windows 11 &amp; 10
+            Early access · {site.releaseLabel}
           </Eyebrow>
 
           <h1 className="max-w-[980px] text-balance text-[clamp(2.5rem,5.6vw,4.4rem)] font-medium leading-[0.99] tracking-[-0.045em]">
@@ -36,14 +36,14 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[560px] text-pretty text-[15.5px] leading-[1.65] text-muted sm:text-[17px]">
-            Notch turns the empty strip above your windows into a living island
-            — music, meetings, clipboard, focus and system vitals, always one
-            glance away. Native, on-device, and never in the way.
+            {site.name} turns the empty strip above your windows into a living
+            island — now playing, clipboard, battery, timers, vitals, files,
+            notes and weather. Native, offline-first, and never in the way.
           </p>
 
           <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
             <Button href="/download" size="lg" className="w-full sm:w-auto">
-              Start 7-day free trial
+              Download for Windows
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Button>
             <Button
@@ -53,7 +53,7 @@ export function Hero() {
               className="w-full sm:w-auto"
             >
               <Play className="size-3.5 fill-current" />
-              Watch the 40-second tour
+              See how it behaves
             </Button>
           </div>
 

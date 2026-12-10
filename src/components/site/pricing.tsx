@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 
 const included = [
-  "All nine widgets, unlocked",
-  "Two PCs on one subscription",
-  "Every future update",
-  "All three themes",
+  "All nine cards, each one switchable",
+  "Three expanded looks and three sizes",
+  "One Windows PC today — more later",
+  "Every update while alpha lasts",
   "Native app for Windows 10 & 11",
-  "Cancel in one click, keep access to the end",
+  "No account, no telemetry",
 ];
 
 export function Pricing() {
@@ -28,8 +28,8 @@ export function Pricing() {
       <Container className="relative">
         <SectionHeading
           eyebrow="Pricing"
-          title="One price. Seven days to decide."
-          sub="Start today, pay nothing for a week. If the island has not earned its place by day eight, cancel and walk away."
+          title="Planned: one subscription."
+          sub="When billing launches, NotchBar will be one simple plan. For now the alpha is completely free."
         />
 
         <div className="mx-auto mt-12 max-w-[920px] overflow-hidden rounded-[24px] border border-line-strong bg-[#0a0c10] shadow-[0_40px_120px_-50px_rgba(0,0,0,0.9)]">
@@ -40,9 +40,11 @@ export function Pricing() {
                 <span className="grid size-6 place-items-center rounded-md bg-accent/12 text-accent">
                   <Sparkles className="size-3.5" />
                 </span>
-                <span className="text-[13px] font-medium">Notch Pro</span>
+                <span className="text-[13px] font-medium">
+                  {site.name} Pro
+                </span>
                 <span className="ml-auto rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-accent">
-                  7 days free
+                  Planned
                 </span>
               </div>
 
@@ -59,34 +61,32 @@ export function Pricing() {
               </div>
 
               <p className="mt-2 text-[12.5px] text-muted">
-                {site.price.note} · about{" "}
+                Planned price for the full release · about{" "}
                 {site.price.symbol}
                 {Math.round(site.price.amount / 30)} a day
               </p>
 
               <div className="mt-6 rounded-xl border border-line bg-white/[0.02] p-3.5">
                 <p className="text-[12.5px] text-white/80">
-                  <span className="text-white">₹0 today.</span> We only charge
-                  from day eight, and you can cancel before then.
+                  <span className="text-white">Nothing is charged today.</span>{" "}
+                  There is no payment system wired yet — the alpha is free.
                 </p>
               </div>
 
               <dl className="mt-5 space-y-2.5 border-t border-line pt-5 text-[12px]">
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-dim">Days 1–7</dt>
-                  <dd className="text-white/75">Everything unlocked · ₹0</dd>
+                  <dt className="text-dim">Now</dt>
+                  <dd className="text-white/75">Free alpha · everything unlocked</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-dim">Day 8 onward</dt>
-                  <dd className="text-white/75">
-                    Subscription · ₹{site.price.amount}/{site.price.period}
-                  </dd>
+                  <dt className="text-dim">Full release</dt>
+                  <dd className="text-white/75">Pricing to be announced</dd>
                 </div>
               </dl>
 
               <p className="mt-4 flex items-center gap-1.5 text-[11px] text-dim">
                 <ShieldCheck className="size-3.5" />
-                Secure checkout by Cashfree · UPI, cards and netbanking
+                Billing (via Cashfree) arrives with the full release
               </p>
             </div>
 
@@ -107,11 +107,10 @@ export function Pricing() {
               </ul>
 
               <Button href="/download" size="lg" className="mt-7 w-full">
-                Start 7-day free trial
+                Download for free
               </Button>
               <p className="mt-3 text-center text-[11px] text-dim">
-                Then {site.price.symbol}
-                {site.price.amount}/{site.price.period} · cancel anytime
+                {site.releaseLabel} · Windows 10 &amp; 11
               </p>
             </div>
           </div>
@@ -121,7 +120,7 @@ export function Pricing() {
             <span className="hidden size-1 rounded-full bg-white/15 sm:block" />
             <span>No setup fee</span>
             <span className="hidden size-1 rounded-full bg-white/15 sm:block" />
-            <span>Works offline after activation</span>
+            <span>Works offline</span>
           </div>
         </div>
       </Container>

@@ -34,19 +34,17 @@ export function MobileCta() {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="leading-tight">
-          <p className="text-[12px] text-white/85">
-            {site.price.symbol}
-            {site.price.amount}
-            <span className="text-muted">/{site.price.period}</span>
+          <p className="text-[12px] text-white/85">Free alpha</p>
+          <p className="text-[10.5px] text-dim">
+            Windows 10 &amp; 11 · no account
           </p>
-          <p className="text-[10.5px] text-dim">7 days free, then billed</p>
         </div>
         <a
           href="/download"
           className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-fg text-[13.5px] font-medium text-ink"
           tabIndex={show ? 0 : -1}
         >
-          Start free trial
+          Download
           <ArrowRight className="size-3.5" />
         </a>
       </div>

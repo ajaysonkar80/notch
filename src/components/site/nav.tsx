@@ -31,18 +31,15 @@ export function TrialBar() {
           New
         </span>
         <p className="text-[12px] text-white/70">
-          <span className="text-white">7 days free.</span> Then{" "}
-          {site.price.symbol}
-          {site.price.amount}/{site.price.period}.{" "}
-          <span className="hidden sm:inline">
-            No charge until day eight.
-          </span>
+          <span className="text-white">Free alpha for Windows.</span> No
+          account, no trial, no billing.{" "}
+          <span className="hidden sm:inline">Install in under a minute.</span>
         </p>
         <Link
           href="/download"
           className="group hidden items-center gap-1 text-[12px] font-medium text-white underline decoration-white/25 underline-offset-4 hover:decoration-white sm:inline-flex"
         >
-          Start trial
+          Download
           <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
@@ -104,14 +101,8 @@ export function Nav() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Link
-            href="/download"
-            className="px-3 text-[13.5px] text-muted transition-colors hover:text-fg"
-          >
-            Log in
-          </Link>
           <Button href="/download" size="sm">
-            Start free trial
+            Download
           </Button>
         </div>
 
@@ -160,12 +151,10 @@ export function Nav() {
           </nav>
           <div className="mt-8 px-5">
             <Button href="/download" size="lg" className="w-full">
-              Start 7-day free trial
+              Download for Windows
             </Button>
             <p className="mt-3 text-center text-[12px] text-dim">
-              {site.price.symbol}
-              {site.price.amount}/{site.price.period} after the trial · cancel
-              anytime
+              {site.releaseLabel} · no account
             </p>
           </div>
         </div>

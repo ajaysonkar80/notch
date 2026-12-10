@@ -50,7 +50,7 @@ export function FinalCta() {
 
         <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
           <Button href="/download" size="lg" className="w-full sm:w-auto">
-            Start 7-day free trial
+            Download for Windows
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Button>
           <Button
@@ -64,9 +64,7 @@ export function FinalCta() {
         </div>
 
         <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
-          {site.price.symbol}
-          {site.price.amount}/{site.price.period} after the trial · Windows 10
-          &amp; 11 · cancel in one click
+          {site.releaseLabel} · Windows 10 &amp; 11 · free
         </p>
       </Container>
     </section>
