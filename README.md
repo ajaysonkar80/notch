@@ -1,8 +1,12 @@
-# Notch — marketing site
+# NotchBar — marketing site
 
-Landing page, trial flow and legal pages for the Windows "notch / dynamic island" app.
-Built to convert first, look premium second, and be trivially re-skinned with the real
-product name, widget list and screenshots once the Windows build is ready.
+Landing page, trial flow and legal pages for **NotchBar**, the Windows "notch / dynamic
+island" app. Built to convert first, look premium second.
+
+Every feature claim here is taken from the actual app in
+`A:\ajaysonkar\NotchBar\src\NotchBar` (v1.1). If it is not in that codebase, it is not
+on this site. The name, domain and email are still placeholders — see
+[Before this goes live](#before-this-goes-live--replace-these-placeholders).
 
 ```
 Next.js 15 (App Router) · React 19 · Tailwind CSS v4 · TypeScript
@@ -58,29 +62,53 @@ place that needs to change.
 
 ## Before this goes live — replace these placeholders
 
-1. **Product name + domain** — `site.name`, `site.domain`, `site.url`. Currently
-   "Notch" / `notch.app`. This also drives metadata, JSON-LD, OG image and footer.
-2. **Proof numbers** — `site.proof.headline` claims "4,000+". Invented. Replace with
-   real numbers or delete the claim.
-3. **Testimonials** — `site.testimonials` are written placeholders. Swap in real,
-   permissioned quotes with real names before launch. Do not ship fabricated reviews.
-4. **Widget list** — `site.widgets` is a plausible 9-widget set (music, meetings,
-   clipboard, focus, stats, notifications, shelf, scratchpad, AI). Replace with the
-   real feature list; the grid, counts and pricing bullets all read from this array.
-5. **Screenshots** — the hero currently uses a **live CSS mockup**, not screenshots.
-   When you have real captures, drop them in `public/shots/` and replace `<NotchDemo />`
-   in `src/components/site/hero.tsx` (or keep the mockup — it demos interaction).
-6. **Email** — `hello@notch.app` appears in the footer, FAQ and legal pages.
-7. **Legal review** — privacy/terms are a sensible draft, not legal advice. The terms
+1. **Domain + email** — `site.domain`, `site.url` and `site.email` are
+   `notchbar.app` / `hello@notchbar.app`. Swap in the real domain before launch; it
+   drives metadata, canonical URLs, JSON-LD, OG image, sitemap and every email link.
+   The product name itself (`site.name`) is "NotchBar" and matches the app.
+2. **Testimonials** — `site.testimonials` are written placeholders with fictional
+   names. Swap in real, permissioned quotes before launch. Do not ship fabricated
+   reviews. The section eyebrow says "From early testers" — change it if that is not
+   true yet.
+3. **Screenshots** — the hero uses a **live CSS mockup** of the island, not captures.
+   When you have real screenshots, drop them in `public/shots/` and replace
+   `<NotchDemo />` in `src/components/site/hero.tsx` (or keep the mockup — it demos
+   the card switching).
+4. **Legal review** — privacy/terms are a sensible draft, not legal advice. They
    assume India governing law (Pune) and a Cashfree merchant account.
-8. **System requirements** — download page states 64-bit, <60 MB, <1% idle. Verify
-   against the real build.
-9. **Version strings** — `v0.1 beta` in the footer and download page.
+5. **Download page** — `/download` is live and points at the real installer
+   (MEGA) for the free alpha release. There is no trial or checkout yet; see
+   the auth/licensing roadmap below.
+
+### Verified against the app (keep in sync if the app changes)
+
+- **Card list** — `site.widgets` is the real set: now playing, battery & power,
+  clipboard, timers, system vitals, file shelf, notes, weather, calendar, plus
+  the pill pop-ups. Settings in `Settings/AppSettings.cs` is the source of truth.
+- **Behaviours** — hover (150 ms), click mode, scroll-to-switch, `Ctrl+Alt+N`,
+  arrow keys, `Esc`, fullscreen auto-hide.
+- **Looks** — Black, Smoked, Graphite; three sizes; monitor choice; mouse-follow
+  highlight. There is no theme system beyond these.
+- **Privacy** — clipboard history is memory-only (last 100, never on disk; pinned
+  items are DPAPI-encrypted), notes and shelf paths live in
+  `%AppData%\NotchBar`, weather is the only network call (Open-Meteo, cached,
+  can be switched off), no account and no telemetry in the desktop build.
+- **Requirements** — Windows 10 2004+ / 11 64-bit, .NET 10 Desktop Runtime,
+  ~32 MB on disk.
+- **Do not claim** — notification mirroring, an Android companion, AI features,
+  meeting/calendar joins, extra themes, a gaming overlay, MSIX or an auto-updater.
+  None of these exist in the app today.
+- **Auth / licensing** — nothing built. Sign-in, subscription checks and a
+  paywall are planned only; see
+  `docs/superpowers/specs/2026-12-10-auth-licensing-roadmap.md`. The release is a
+  free, account-free alpha.
+- **Version** — `site.version` is "v1.1 beta"; update it with each release.
 
 ## Cashfree (not wired yet)
 
-The money path is deliberately stubbed. Everything routes to `/download`, which is
-currentlya beta-waitlist page. To connect subscriptions:
+The money path is deliberately stubbed. `/download` is a free alpha download —
+no trial, no billing. To connect subscriptions later (Phase C of the
+auth/licensing roadmap):
 
 1. Create the plan in Cashfree (₹999/month, 7-day trial).
 2. Add an API route `POST /api/checkout` that creates a Cashfree subscription/session
@@ -107,24 +135,26 @@ You said no pSEO until there is content. The site is ready for it:
 
 Suggested first axes when you have the real feature list: `use-case`, `role`
 (developer/designer/student/founder), `comparison` (`vs macos notch`, `vs taskbar
-widgets`), and `how-to` guides (clipboard, meetings, focus timer).
+widgets`), and `how-to` guides (clipboard history, pomodoro timer, file shelf).
 
 ## What is in the page (and why)
 
 - **Hero** — one promise, two CTAs, price/trial honesty, live mockup instead of a
   screenshot (nothing to fake, shows the product behaving).
 - **Integrations strip** — "plays nicely with", reduces "will it work with my stuff".
-- **Nine widgets** — the feature grid both references use; each card has a micro
+- **The cards** — eight real features plus the pill pop-ups; each card has a micro
   visual, not just an icon.
-- **Tour / behaviours** — hover, scroll, pin, fullscreen-hide; answers "will it get in
-  the way". Plus four "closed notch" resting states.
-- **Themes** — interactive theme switcher proves customisation without new pages.
+- **Tour / behaviours** — hover, scroll, `Ctrl+Alt+N`, fullscreen-hide; answers "will
+  it get in the way". Plus four "closed island" resting states.
+- **Looks** — interactive Black / Smoked / Graphite switcher proves customisation
+  without new pages.
 - **Segments** — six audiences, mirrors Pulse's "built for how you work".
-- **Privacy** — on-device claims + 0 servers / 100% on-device / <1% idle.
+- **Privacy** — the real storage story (memory-only clipboard, `%AppData%`, one
+  switchable network call) plus 0 accounts / 1 online feature / <1% idle.
 - **Reviews** — social proof block (placeholders, see above).
 - **Pricing** — single plan, price anchoring (₹33/day), day-by-day trial timeline,
   Cashfree trust line.
-- **FAQ** — eight real objections, first answer open by default.
+- **FAQ** — nine real objections, first answer open by default.
 - **Final CTA + footer** with payment badges and legal links.
 
 Conversion mechanics included: repeated primary CTA (nav, hero, pricing, final CTA,
@@ -138,6 +168,7 @@ npm run typecheck
 npm run build
 ```
 
-Verified in Chrome at 1440px and 390px: no console errors, tab switching, theme
-switching, `<details>` accordion, mobile menu, and all routes (`/`, `/download`,
-`/privacy`, `/terms`, 404) respond correctly.
+Verified in Chrome at 320, 375, 390, 768 and 1440px: no console errors, no
+horizontal overflow, tab switching, look switching, `<details>` accordion, mobile
+menu, in-page anchors from `/download`, and all routes (`/`, `/download`, `/privacy`,
+`/terms`, 404) respond correctly.
