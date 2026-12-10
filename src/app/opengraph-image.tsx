@@ -59,7 +59,7 @@ export default async function OpengraphImage() {
             The dead strip at the top of your screen, now the best part of it.
           </div>
           <div style={{ fontSize: 26, color: "#98a1ad" }}>
-            7 days free · then INR 999/month · Windows 10 &amp; 11
+            Free alpha test release · Windows 10 &amp; 11
           </div>
         </div>
 
